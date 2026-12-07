@@ -71,6 +71,7 @@ These come before the command, and apply to raw REST paths too.
   - [`osm ism policy`](#osm-ism-policy) - inspect and edit policies
     - [`osm ism policy show`](#osm-ism-policy-show) - print the full policy
     - [`osm ism policy create`](#osm-ism-policy-create) - create a policy that manages indices without acting
+    - [`osm ism policy apply`](#osm-ism-policy-apply) - create or overwrite a policy from a JSON file
     - [`osm ism policy version`](#osm-ism-policy-version) - per-index policy version against the current one
     - [`osm ism policy set-rollover`](#osm-ism-policy-set-rollover) - edit a state's rollover conditions
     - [`osm ism policy set-transition`](#osm-ism-policy-set-transition) - upsert a transition between two states
@@ -487,6 +488,7 @@ inspect and edit policies
 
 - [`osm ism policy show`](#osm-ism-policy-show) - print the full policy
 - [`osm ism policy create`](#osm-ism-policy-create) - create a policy that manages indices without acting
+- [`osm ism policy apply`](#osm-ism-policy-apply) - create or overwrite a policy from a JSON file
 - [`osm ism policy version`](#osm-ism-policy-version) - per-index policy version against the current one
 - [`osm ism policy set-rollover`](#osm-ism-policy-set-rollover) - edit a state's rollover conditions
 - [`osm ism policy set-transition`](#osm-ism-policy-set-transition) - upsert a transition between two states
@@ -521,6 +523,20 @@ osm ism policy create [--description DESCRIPTION] [--state STATE] [--pattern PAT
 | `--state` `STATE` | name of the single state (default: keep) |
 | `--pattern` `PATTERN` | index pattern the policy claims; repeatable |
 | `--priority` `PRIORITY` | ism_template priority (default: 100) |
+
+#### `osm ism policy apply`
+
+create or overwrite a policy from a JSON file
+
+The file holds {"policy": {...}} and names the policy in policy.policy_id. Enrolled indices keep the version they hold until `ism change-policy` moves them.
+
+```
+osm ism policy apply file
+```
+
+| Argument | Description |
+|---|---|
+| `file` | policy document to store |
 
 #### `osm ism policy version`
 
